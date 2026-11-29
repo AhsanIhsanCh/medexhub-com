@@ -202,9 +202,9 @@ class PayPalController extends Controller
                                         }
                                     else
                                         {
-                                            if($ForMonths == 3) $ExpDate = date("Y-m-d H:i:s", strtotime('+3 months', strtotime($OldExpDate)));
-                                            if($ForMonths == 6) $ExpDate = date("Y-m-d H:i:s", strtotime('+6 months', strtotime($OldExpDate)));
-                                            if($ForMonths == 12) $ExpDate = date("Y-m-d H:i:s", strtotime('+12 months', strtotime($OldExpDate)));
+                                            if($ForMonths == 3) $ExpDate = date("Y-m-d H:i:s", strtotime('+3 months', strtotime($dataExists->su_expdate)));
+                                            if($ForMonths == 6) $ExpDate = date("Y-m-d H:i:s", strtotime('+6 months', strtotime($dataExists->su_expdate)));
+                                            if($ForMonths == 12) $ExpDate = date("Y-m-d H:i:s", strtotime('+12 months', strtotime($dataExists->su_expdate)));
                                         }
                                      $dataExists->update(['su_for' => $ForMonths,'su_in_ids' => $InvoiseIds,'su_expdate' => $ExpDate,'updated_at' => Carbon::now(),]);
                                 }
