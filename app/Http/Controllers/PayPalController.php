@@ -191,28 +191,54 @@ class PayPalController extends Controller
                             $dataExists = Subscribes::where('su_e_id', $BasketsData->bad_e_id)->where('su_u_id', auth()->id())->get();
                             if ($dataExists)
                                 {
-                                    Subscribes::create([
-                                        'su_u_id' => auth()->id(),
-                                        'su_e_id' => '11',
-                                    ]);    
-                            // $dataExists->update(['su_for' => 522,'su_expdate' => now()->addMonths(12),]);
+                                    $InvoiseIds = $dataExists->su_expdate.','.$LastInvoiceid;
+                                    $ExpDate = '';
+                                    $ForMonths = $BasketsData->bad_for;
+                                    if ($dataExists->su_expdate < now()) 
+                                        {
+                                            if($ForMonths == 3) $ExpDate = date("Y-m-d H:i:s", strtotime("+3 months"));
+                                            if($ForMonths == 6) $ExpDate = date("Y-m-d H:i:s", strtotime("+6 months"));
+                                            if($ForMonths == 12) $ExpDate = date("Y-m-d H:i:s", strtotime("+12 months"));
+                                        }
+                                    else
+                                        {
+                                            if($ForMonths == 3) $ExpDate = date("Y-m-d H:i:s", strtotime('+3 months', strtotime($OldExpDate)));
+                                            if($ForMonths == 6) $ExpDate = date("Y-m-d H:i:s", strtotime('+6 months', strtotime($OldExpDate)));
+                                            if($ForMonths == 12) $ExpDate = date("Y-m-d H:i:s", strtotime('+12 months', strtotime($OldExpDate)));
+                                        }
+                                     $dataExists->update(['su_for' => $ForMonths,'su_in_ids' => $InvoiseIds,'su_expdate' => $ExpDate,'updated_at' => Carbon::now(),]);
                                 }
                             else
                                 {
+                                    $ExpDate = '';
+                                    $InvoiseIds = $LastInvoiceid;
+                                    $ForMonths = $BasketsData->bad_for;
+                                    if($ForMonths == 3) $ExpDate = date("Y-m-d H:i:s", strtotime("+3 months"));
+                                    if($ForMonths == 6) $ExpDate = date("Y-m-d H:i:s", strtotime("+6 months"));
+                                    if($ForMonths == 12) $ExpDate = date("Y-m-d H:i:s", strtotime("+12 months"));
                                     Subscribes::create([
+                                        'su_e_id' => $BasketsData->bad_e_id,
                                         'su_u_id' => auth()->id(),
-                                        'su_e_id' => '22',
-                                    ]);       
-                                    // Subscribes::create([
-                                    //     'su_e_id' => $BasketsData->bad_e_id,
-                                    //     'su_u_id' => auth()->id(),
-                                    //     'su_status' => 1,
-                                    //     'su_expiry_date' => now()->addMonths(12),
-                                    //     ]);
+                                        'su_in_ids' => $InvoiseIds,
+                                        'su_for' => $ForMonths,
+                                        'su_jiondate' => Carbon::now(),
+                                        'su_expdate' => $ExpDate,
+                                        'created_at' => Carbon::now(),
+                                        'updated_at' => Carbon::now(),
+                                    ]);
                                 }
                         }
             
                     
+
+
+
+
+
+su_jiondate
+su_expdate
+created_at
+updated_at
 
 // Subscribes::insert([
 //                         'su_e_id' => $BasketsData->bad_e_id,
