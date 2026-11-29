@@ -51,9 +51,9 @@ use Carbon\Carbon;
 <div class="text-center"><h1 id="heading" class="h2 fw-bold mb-2">Payment Successful!</h1><p class="muted mb-0">Thank you for your purchase. Your payment has been received successfully.</p></div>
 <dl class="details">
 <div class="detail"><dt>Payment status</dt><dd style="color:#16834d">Completed</dd></div>
-<div class="detail"><dt>Amount paid</dt><dd>AUD $PayedAmount</dd></div>
+<div class="detail"><dt>Amount paid</dt><dd>AUD {{$PayedAmount}}</dd></div>
 <div class="detail"><dt>Payment method</dt><dd>PayPal</dd></div>
-<div class="detail"><dt>Invoice number</dt><dd>$InvoiceNo</dd></div>
+<div class="detail"><dt>Invoice number</dt><dd>{{$InvoiceNo}}</dd></div>
 
 </dl>
 <div class="actions d-grid gap-2"><a href="https://medextech.com.au/" class="btn btn-brand">Continue to MedexHub <span aria-hidden="true">→</span></a><button type="button" class="btn btn-print" onclick="window.print()">Print receipt</button></div>
