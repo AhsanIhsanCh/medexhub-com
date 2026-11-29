@@ -193,7 +193,7 @@ class PayPalController extends Controller
                                 {
                                     $InvoiseIds = $dataExists->su_in_ids.','.$LastInvoiceid;
                                     $ExpDate = '';
-                                    $ForMonths = $BasketsDatass->bad_for;
+                                    $ForMonths = $BasketsData->bad_for;
                                     if ($dataExists->su_expdate < now()) 
                                         {
                                             if($ForMonths == 3) $ExpDate = date("Y-m-d H:i:s", strtotime("+3 months"));
