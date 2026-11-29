@@ -37,8 +37,7 @@ $InvoiceNo = str_pad($Invoice->in_id, 6, "0", STR_PAD_LEFT);
             </dl>
             <div class="actions d-grid gap-2"><a href="{{ url('/dashboard') }}" class="btn btn-brand">Continue to MedexHub <span aria-hidden="true">→</span></a>
             </div>
-            <p class="text-center small muted mt-4 mb-0">Thank you for choosing MedexHub.</p>
-            <footer class="text-center small muted mt-4">&copy; <span id="year">{{ date('Y') }}</span> MedexHub. All rights reserved.</footer>
+            <footer>Thank you for choosing MedexHub.<br>© {{ date('Y') }} MedexHub. All rights reserved.</footer>
         </section>
     </main>
     <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
