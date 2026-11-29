@@ -192,19 +192,17 @@ class PayPalController extends Controller
                             if ($dataExists)
                                 {
                                     Subscribes::create([
+                                        'su_u_id' => auth()->id(),
                                         'su_e_id' => '11',
-                                        
-                                        
-                                        ]);     
+                                    ]);    
                             // $dataExists->update(['su_for' => 522,'su_expdate' => now()->addMonths(12),]);
                                 }
                             else
                                 {
                                     Subscribes::create([
+                                        'su_u_id' => auth()->id(),
                                         'su_e_id' => '22',
-                                        
-                                        
-                                        ]);     
+                                    ]);       
                                     // Subscribes::create([
                                     //     'su_e_id' => $BasketsData->bad_e_id,
                                     //     'su_u_id' => auth()->id(),
