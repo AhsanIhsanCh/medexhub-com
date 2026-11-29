@@ -1,10 +1,3 @@
-<?php
-namespace App\Http\Controllers;
-use App\Models\Invoice;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use Carbon\Carbon;
-?>
 <!DOCTYPE html>
 <html lang="en-AU">
 <head>
@@ -14,7 +7,7 @@ use Carbon\Carbon;
     <link rel="icon" href="../theme_files/images/favicon.png" type="image/png">
     <link rel="stylesheet" href="../packages/bootstrap538/css/bootstrap.min.css"/>
     <style>
-        *{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#17263b;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}.brand{font-size:25px;font-weight:750;letter-spacing:-1px;color:#173b65;text-decoration:none}.brand span{color:#078a91}.shell{max-width:560px;margin:0 auto;padding:32px 16px}.payment-card{background:#fff;border:1px solid #e1e8ef;border-radius:24px;padding:36px;box-shadow:0 16px 50px #173b6510}.success-icon{width:84px;height:84px;background:#e4f6ed;border-radius:50%;display:grid;place-items:center;margin:0 auto 22px;color:#16834d}.details{background:#f7f9fc;border:1px solid #e6ebf1;border-radius:14px;padding:6px 18px;margin:26px 0}.detail{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #e6ebf1;font-size:14px}.detail:last-child{border:0}.detail dt{font-weight:400;color:#64748b}.detail dd{margin:0;font-weight:650;text-align:right;overflow-wrap:anywhere}.btn-brand{background:#173b65;color:white;border:0;border-radius:10px;padding:13px;font-weight:600}.btn-brand:hover,.btn-brand:focus{background:#102c4d;color:#fff}.btn-print{border:1px solid #dbe2eb;border-radius:10px;padding:12px;color:#334155;font-weight:600}.muted{color:#64748b}.demo{font-size:12px;color:#64748b;text-align:center;margin:0 0 16px}@media(max-width:480px){.payment-card{padding:26px 20px}.shell{padding-top:20px}}@media print{body{background:#fff}.payment-card{box-shadow:none}.actions,.demo,footer{display:none!important}}
+        *{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#23344b;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px}.payment-card{width:100%;max-width:540px;background:#fff;border:1px solid #e1e7ef;border-radius:20px;padding:32px;box-shadow:0 12px 40px #173b6510}.brand{font-size:30px;font-weight:800;text-decoration:none;color:#173b65;letter-spacing:-1px}.brand span{color:#078a91}.failure-icon{width:84px;height:84px;margin:24px auto 18px;border-radius:50%;background:#fce8e9;display:grid;place-items:center;color:#c63840}.failure-icon svg{width:42px;height:42px}h1{font-size:28px;font-weight:750;letter-spacing:-.6px;margin:0 0 12px}.muted{color:#64748b;line-height:1.6}.details{background:#f6f8fb;border-radius:12px;padding:6px 18px;margin:24px 0}.detail{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid #e2e8f0;font-size:14px}.detail:last-child{border:0}.detail strong{text-align:right;overflow-wrap:anywhere}.failure{color:#b4232e}.actions{display:grid;gap:12px}.action{display:block;padding:13px 18px;border-radius:9px;text-decoration:none;font-weight:650;text-align:center}.primary{background:#173b65;color:white}.primary:hover{background:#102b4b;color:white}.secondary{border:1px solid #cbd5e1;color:#173b65}.secondary:hover{background:#f3f6fa}.notice{font-size:13px;line-height:1.6;margin:22px 0 0;color:#64748b}footer{border-top:1px solid #e2e8f0;margin-top:24px;padding-top:16px;font-size:12px;color:#64748b}@media(max-width:576px){body{padding:15px}.payment-card{padding:24px 20px}h1{font-size:24px}.brand{font-size:26px}}
     </style>
 </head>
 <body>
