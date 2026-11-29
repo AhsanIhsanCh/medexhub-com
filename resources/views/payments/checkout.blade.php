@@ -4,10 +4,6 @@ use App\Models\Invoice;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
-$token = $_GET['token'] ?? '';
-$Invoice = Invoice::where([['in_paypal_order_id', $token]])->first();
-$PayedAmount = $Invoice->in_amount_minor / 100;
-$InvoiceNo = str_pad($Invoice->in_id, 6, "0", STR_PAD_LEFT);
 ?>
 <!DOCTYPE html>
 <html lang="en-AU">
