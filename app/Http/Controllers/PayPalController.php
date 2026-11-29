@@ -188,7 +188,7 @@ class PayPalController extends Controller
                                 'created_at' => Carbon::now(),
                                 'updated_at' => Carbon::now(),
                             ]);
-                            $dataExists = Subscribes::where('su_e_id', $BasketsData->bad_e_id)->where('su_u_id', auth()->id())->get();
+                            $dataExists = Subscribes::where('su_e_id', $BasketsData->bad_e_id)->where('su_u_id', auth()->id())->first();
                             if ($dataExists)
                                 {
                                     $InvoiseIds = $dataExists->su_expdate.','.$LastInvoiceid;
