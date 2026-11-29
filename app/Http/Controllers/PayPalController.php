@@ -233,25 +233,6 @@ class PayPalController extends Controller
 
 
 
-
-
-su_jiondate
-su_expdate
-created_at
-updated_at
-
-// Subscribes::insert([
-//                         'su_e_id' => $BasketsData->bad_e_id,
-//                         'su_u_id' => auth()->id(),
-//                         'su_in_id' => $LastInvoiceid,
-//                         'su_for' => $BasketsData->bad_for,
-//                         'su_jiondate' => Carbon::now(),
-//                         'su_expdate' => Carbon::now()->addDays(30),
-//                         'created_at' => Carbon::now(),
-//                         'updated_at' => Carbon::now(),
-//                     ]);
-
-
                   
                     
 
