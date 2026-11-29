@@ -13,9 +13,9 @@
 <main class="shell">
 
 <?php
-    echo $token = $request->query('token');
+    echo $token = $_GET['token'] ?? '';
     echo "<br>";
-    echo $payerId = $request->query('PayerID');
+    
 echo "<br>";
     echo $PayBasketID = session('PayBasketID');
     $BasketsData = App\Models\Baskets::where('ba_id', $PayBasketID)->first();
