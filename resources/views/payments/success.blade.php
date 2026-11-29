@@ -13,7 +13,11 @@
 <main class="shell">
 
 <?php
-    $PayBasketID = session('PayBasketID');
+    echo $token = $request->query('token');
+    echo "<br>";
+    echo $payerId = $request->query('PayerID');
+echo "<br>";
+    echo $PayBasketID = session('PayBasketID');
     $BasketsData = App\Models\Baskets::where('ba_id', $PayBasketID)->first();
     dump($BasketsData);
     // $LastInvoiceid = App\Models\Invoices::latest('in_id')->first()->in_id;
