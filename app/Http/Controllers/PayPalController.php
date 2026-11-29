@@ -227,24 +227,9 @@ class PayPalController extends Controller
                                         'updated_at' => Carbon::now(),
                                     ]);
                                 }
+                            BasketsData::where('bad_id', $BasketsData->bad_id)->update(['bad_status' => 1, 'updated_at' => Carbon::now()]);
                         }
-            
-                    
-
-
-
-                  
-                    
-
-
-
-
-
-
-                    
-                   
-                    
-
+                     Baskets::where('ba_id', $PayBasketID)->update(['ba_status' => 1, 'updated_at' => Carbon::now()]);
                     // Grant purchased exam/course access here.
                     // This must be idempotent.
                 }
