@@ -24,8 +24,8 @@
             <div class="detail"><span>Order ID</span><strong id="order-id">Unavailable</strong></div>
         </section>
         <div class="actions"><a class="action primary" href="/basket">Return to Checkout &amp; Retry</a></div>
-        <p class="notice">If your account has been charged or a payment is pending, please contact MedexTech support before trying again to avoid duplicate payments.</p>
-        <footer>Thank you for choosing MedexTech.<br>© {{ date('Y') }} MedexTech. All rights reserved.</footer>
+        <p class="notice">If your account has been charged or a payment is pending, please contact MedexHub support before trying again to avoid duplicate payments.</p>
+        <footer>Thank you for choosing MedexHub.<br>© {{ date('Y') }} MedexHub. All rights reserved.</footer>
     </main>
     <script>const token=new URLSearchParams(window.location.search).get('token');if(token)document.getElementById('order-id').textContent=token;</script>
 </body>
