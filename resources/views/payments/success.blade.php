@@ -39,7 +39,7 @@ $InvoiceNo = str_pad($Invoice->in_id, 6, "0", STR_PAD_LEFT);
             </div>
             <p class="text-center small muted mt-4 mb-0">Thank you for choosing MedexHub.</p>
         </section>
-        <footer class="text-center small muted mt-4">&copy; <span id="year">2026</span> MedexHub. All rights reserved.</footer>
+        <footer class="text-center small muted mt-4">&copy; <span id="year">{{ date('Y') }}</span> MedexHub. All rights reserved.</footer>
     </main>
     <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 </body>
