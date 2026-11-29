@@ -36,7 +36,8 @@ $InvoiceNo = str_pad($Invoice->in_id, 6, "0", STR_PAD_LEFT);
                 <div class="detail"><dt>Payment method</dt><dd>PayPal</dd></div>
                 <div class="detail"><dt>Invoice number</dt><dd>{{$InvoiceNo}}</dd></div>
             </dl>
-            <div class="actions d-grid gap-2"><a href="{{ url('/dashboard') }}" class="btn btn-brand">Continue to MedexHub <span aria-hidden="true">→</span></a><button type="button" class="btn btn-print" onclick="window.print()">Print receipt</button></div>
+            <div class="actions d-grid gap-2"><a href="{{ url('/dashboard') }}" class="btn btn-brand">Continue to MedexHub <span aria-hidden="true">→</span></a>
+            </div>
             <p class="text-center small muted mt-4 mb-0">Thank you for choosing MedexHub.</p>
         </section>
         <footer class="text-center small muted mt-4">&copy; <span id="year">2026</span> MedexHub. All rights reserved.</footer>
