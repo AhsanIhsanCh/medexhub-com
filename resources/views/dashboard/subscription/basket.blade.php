@@ -69,8 +69,8 @@ $PassUserEmail = $User->first()->email;
                                                 }
                                             else
                                                 {
-                                                    $ExamTotal = $ExamTotal + $BasketsData->bad_discount;
-                                                    $A = $BasketsData->bad_price - $BasketsData->bad_discount;
+                                                    $ExamTotal = $ExamTotal + $BasketsData->bad_discount / 100;
+                                                    $A = $BasketsData->bad_price - $BasketsData->bad_discount / 100;
                                                     $TotalDiscount = $TotalDiscount + $A;
                                                 }
                                         @endphp
@@ -84,8 +84,8 @@ $PassUserEmail = $User->first()->email;
                                         <td class='text-center'>{{ number_format($ExamPrice, 2, '.', '')}}</td>
                                         <td class='text-center'>{{ number_format($ExamPrice, 2, '.', '')}}</td>
                                     @else
-                                        <td class='text-center'><s>{{ number_format($ExamPrice, 2, '.', '')}}</s><br>{{ number_format($BasketsData->bad_discount, 2, '.', '')}}</td>
-                                        <td class='text-center'>{{ number_format($BasketsData->bad_discount, 2, '.', '')}}</td>
+                                        <td class='text-center'><s>{{ number_format($ExamPrice, 2, '.', '')}}</s><br>{{ number_format($BasketsData->bad_discount / 100, 2, '.', '')}}</td>
+                                        <td class='text-center'>{{ number_format($BasketsData->bad_discount / 100, 2, '.', '')}}</td>
                                     @endif
                                 </tr>
                             @endforeach
