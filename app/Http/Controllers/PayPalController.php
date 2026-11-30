@@ -183,7 +183,7 @@ class PayPalController extends Controller
                             $AmountPaid = $BasketsData->bad_price - $BasketsData->bad_discount;
                             $NetTotal = $NetTotal + $BasketsData->bad_price;
                             $NetDiscount = $NetDiscount + $TotalDiscount;
-                            $InvoiceData = InvoiceData::insert([
+                            $InvoiceData = InvoiceData::create([
                                 'ind_in_id' => $LastInvoiceid,
                                 'ind_e_id' => $BasketsData->bad_e_id,
                                 'ind_for' => $BasketsData->bad_for,
