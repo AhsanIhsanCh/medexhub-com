@@ -122,7 +122,7 @@ class BasketController extends Controller
                             {
                                 $DiscountAmount = $DiscountValue;
                             }
-                        $BasketsDatasU = BasketsData::where('bad_id', $bad_Id)->update(['bad_discount' => $DiscountAmount,'updated_at' => Carbon::now(),]); 
+                        $BasketsDatasU = BasketsData::where('bad_id', $bad_Id)->update(['bad_discount' => $DiscountAmount,'bad_coup_id' => $Coupon->first()->coup_id,'updated_at' => Carbon::now(),]); 
                         $NewCouponUsage = $Coupon->first()->coup_usage + 1;
                         DB::table('coupon')->where('coup_id', $Coupon->first()->coup_id)->update(['coup_usage' => $NewCouponUsage]);
                         $MessageArr .= '<span style="color: green;">Coupon applied successfully to the <strong>' . $Exams->first()->e_name . '</strong>.</span><br>';
