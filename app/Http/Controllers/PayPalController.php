@@ -25,13 +25,11 @@ class PayPalController extends Controller
         // Demo price. In production, retrieve this
         // from your database rather than the browser.
         $amountMinor = $request->input('AmountPayable');
-        
         $currency = config('services.paypal.currency');
         $payment = Payment::create([
             'pay_u_id' => auth()->id(),
             'pay_in_id' => $request->input('InvoiceId'),
             'pay_ba_id' => $request->input('basketId'),
-            'pay_purchase_type' => $request->input('PurchaseType'),
             'pay_amount_minor' => $amountMinor,
             'pay_description' => 'MedexHub Exam Access',
             'pay_currency' => $currency,
@@ -188,7 +186,8 @@ class PayPalController extends Controller
                                 'ind_total_amount' => $BasketsData->bad_price,
                                 'ind_amount_minor' => $PayAmountMinor,
                                 'ind_discount' => $TotalDiscount,
-                                'ind_coupon' => $BasketsData->bad_coupon,
+                                'ind_coup_id' => $BasketsData->bad_coup_id,
+                                'ind_buy_type' => $BasketsData->bad_buy_type,
                                 'created_at' => Carbon::now(),
                                 'updated_at' => Carbon::now(),
                             ]);
