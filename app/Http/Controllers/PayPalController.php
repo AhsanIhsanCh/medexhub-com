@@ -159,6 +159,8 @@ class PayPalController extends Controller
                     ]);
                     $NetTotal ="0";
                     $NetDiscount ="0";
+                    $InvoiceTotal = "0";
+                    $InvoiceDiscount = "0";
                     $PayOrderID = $locked->paypal_order_id;
                     $PayCaptureID = $locked->paypal_capture_id;
                     $PayAmountMinor = $locked->pay_amount_minor;
@@ -176,7 +178,9 @@ class PayPalController extends Controller
                     $BasketsDatas = BasketsData::where([['bad_ba_id', $PayBasketID], ['bad_status', '0']])->get();
                     foreach ($BasketsDatas as $BasketsData)
                         {
-                            $TotalDiscount = $BasketsData->bad_price - $BasketsData->bad_discount;
+                            $InvoiceTotal = $InvoiceTotal + $BasketsData->bad_price;
+                            $InvoiceDiscount = $InvoiceDiscount + $BasketsData->bad_discount;
+                            $AmountPaid = $BasketsData->bad_price - $BasketsData->bad_discount;
                             $NetTotal = $NetTotal + $BasketsData->bad_price;
                             $NetDiscount = $NetDiscount + $TotalDiscount;
                             InvoiceData::insert([
@@ -184,8 +188,8 @@ class PayPalController extends Controller
                                 'ind_e_id' => $BasketsData->bad_e_id,
                                 'ind_for' => $BasketsData->bad_for,
                                 'ind_total_amount' => $BasketsData->bad_price,
-                                'ind_amount_minor' => $PayAmountMinor,
-                                'ind_discount' => $TotalDiscount,
+                                'ind_amount_minor' => $AmountPaid,
+                                'ind_discount' => $BasketsData->bad_discount,
                                 'ind_coup_id' => $BasketsData->bad_coup_id,
                                 'ind_buy_type' => $BasketsData->bad_buy_type,
                                 'created_at' => Carbon::now(),
@@ -232,7 +236,7 @@ class PayPalController extends Controller
                                 }
                             BasketsData::where('bad_id', $BasketsData->bad_id)->update(['bad_status' => 1, 'updated_at' => Carbon::now()]);
                         }
-                    Invoice::where('in_id', $LastInvoiceid)->update(['in_discount' => $NetDiscount, 'in_total_amount' => $NetTotal, 'updated_at' => Carbon::now()]);
+                    Invoice::where('in_id', $LastInvoiceid)->update(['in_discount' => $InvoiceDiscount, 'in_total_amount' => $InvoiceTotal, 'updated_at' => Carbon::now()]);
                     Baskets::where('ba_id', $PayBasketID)->update(['ba_status' => 1, 'updated_at' => Carbon::now()]);
                     // Grant purchased exam/course access here.
                     // This must be idempotent.
