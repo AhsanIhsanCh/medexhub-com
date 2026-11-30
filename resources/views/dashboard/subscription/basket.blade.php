@@ -114,7 +114,6 @@ $PassUserEmail = $User->first()->email;
                         @endif
                         <?php
                         $YouPayAmount = $ExamTotal * 100;
-                        $YouPayAmount = 200;
                         $PurchaseType = "1";
                         ?>
                         <form action="{{ route('paypal.pay') }}" method="POST">
@@ -123,49 +122,7 @@ $PassUserEmail = $User->first()->email;
                             <input type="hidden" name="basketId" value="{{$BasketID}}"> 
                             <input type="hidden" name="PurchaseType" value="{{$PurchaseType}}"> 
                             <input type="hidden" name="AmountPayable" value="{{$YouPayAmount}}"> 
-                            <button type="submit" class="btn btn-primary w-100"> Pay securely with PayPal</button>
-                        </form>
-
-
-
-
-
-
-                        <form class="paypal" action="{{ route('basketdummypay') }}" method="post" >
-                            @csrf
-                            <input type="hidden" name="cmd" value="_xclick" />
-                            <input type="hidden" name="no_note" value="1" />
-                            <input type="hidden" name="lc" value="AU" />
-                            <input type="hidden" name="currency_code" value="AUD" />
-                            <input type="hidden" name="bn" value="PP-BuyNowBF:btn_buynow_LG.gif:NonHostedGuest" />                    
-                            <input type="hidden" name="custom" value="{{$u_id}}" / >
-                            <input type="hidden" name="paypal_my_proname" value="{{$PassExamName}}" / >
-                            <input type="hidden" name="paypal_my_TotalPrice" value="{{$ExamTotal}}" / >                    
-                            <input type="hidden" name="first_name" value="{{$PassUserFName}}"  />
-                            <input type="hidden" name="last_name" value="{{$PassUserLName}}"  />
-                            <input type="hidden" name="payer_email" value="{{$PassUserEmail}}"  />
-                            <input type="hidden" name="item_number" value="{{$PassLoopCount}}" / > 
-                            <input type="submit" class='btn btn-success checkout-button' name="submit" value="Checkout Dummy"/>
-                        </form>
-                        
-
-
-                        <form class="paypal" action="../payments/paypal/payments.php" method="post" id="paypal_form" target="_blank">
-                            <input type="hidden" name="cmd" value="_xclick" />
-                            <input type="hidden" name="no_note" value="1" />
-                            <input type="hidden" name="lc" value="AU" />
-                            <input type="hidden" name="currency_code" value="AUD" />
-                            <input type="hidden" name="bn" value="PP-BuyNowBF:btn_buynow_LG.gif:NonHostedGuest" />                    
-                            <input type="hidden" name="custom" value="2" / >
-                            <input type="hidden" name="paypal_my_proname" value="isim Subscription" / >
-                            <input type="hidden" name="paypal_my_TotalPrice" value="2994" / >                    
-                            <input type="hidden" name="first_name" value="Ahsan"  />
-                            <input type="hidden" name="last_name" value="Ihsan"  />
-                            <input type="hidden" name="payer_email" value="ahsonihsan@gmail.com"  />
-                            <input type="hidden" name="item_number" value="1" / > 
-                            <input type="hidden" name="my_session_id" value="3b717afaaa82147fa8bc1a78b9a6edf9" / > 
-                            <input type="hidden" name="option_selection1" value="6777">
-                            <input type="submit" class='btn btn-success checkout-button' name="submit" value="Checkout"/>
+                            <button type="submit" class="btn btn-success checkout-button"> Checkout</button>
                         </form>
                         <img src='../theme_files/images/payment_logo.png' width='525'/>
                     </div>
