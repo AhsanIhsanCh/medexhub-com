@@ -63,14 +63,14 @@ $PassUserEmail = $User->first()->email;
                                             if($BasketsData->bad_for == 3) $ExamPrice = $Exams2->first()->e_price3m;
                                             if($BasketsData->bad_for == 6) $ExamPrice = $Exams2->first()->e_price6m;
                                             if($BasketsData->bad_for == 12) $ExamPrice = $Exams2->first()->e_price1y;
-                                            if($BasketsData->bad_discount_price == '0.00')
+                                            if($BasketsData->bad_discount == '00')
                                                 {
                                                     $ExamTotal = $ExamTotal + $ExamPrice;
                                                 }
                                             else
                                                 {
-                                                    $ExamTotal = $ExamTotal + $BasketsData->bad_discount_price;
-                                                    $A = $BasketsData->bad_price - $BasketsData->bad_discount_price;
+                                                    $ExamTotal = $ExamTotal + $BasketsData->bad_discount;
+                                                    $A = $BasketsData->bad_price - $BasketsData->bad_discount;
                                                     $TotalDiscount = $TotalDiscount + $A;
                                                 }
                                         @endphp
@@ -80,12 +80,12 @@ $PassUserEmail = $User->first()->email;
                                             <option  value="{{ route('basketupdateitem', ['for' => 12, 'bad_id' => $BasketsData->bad_id]) }}" @selected($BasketsData->bad_for == 12)>1 Year</option>
                                         </select>
                                     </td>
-                                    @if($BasketsData->bad_discount_price == '0.00')
+                                    @if($BasketsData->bad_discount == '00')
                                         <td class='text-center'>{{ number_format($ExamPrice, 2, '.', '')}}</td>
                                         <td class='text-center'>{{ number_format($ExamPrice, 2, '.', '')}}</td>
                                     @else
-                                        <td class='text-center'><s>{{ number_format($ExamPrice, 2, '.', '')}}</s><br>{{ number_format($BasketsData->bad_discount_price, 2, '.', '')}}</td>
-                                        <td class='text-center'>{{ number_format($BasketsData->bad_discount_price, 2, '.', '')}}</td>
+                                        <td class='text-center'><s>{{ number_format($ExamPrice, 2, '.', '')}}</s><br>{{ number_format($BasketsData->bad_discount, 2, '.', '')}}</td>
+                                        <td class='text-center'>{{ number_format($BasketsData->bad_discount, 2, '.', '')}}</td>
                                     @endif
                                 </tr>
                             @endforeach

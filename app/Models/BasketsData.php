@@ -17,7 +17,7 @@ class BasketsData extends Model
         'bad_jiondate',
         'bad_expdate',
         'bad_price',
-        'bad_discount_price',
+        'bad_discount',
         'bad_coupon',
         'bad_status',
         'created_at',

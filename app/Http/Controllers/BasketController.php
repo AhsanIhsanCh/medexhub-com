@@ -53,7 +53,7 @@ class BasketController extends Controller
                     'bad_jiondate' => $JionDate,
                     'bad_expdate' => $ExpDate,
                     'bad_price' => $Exams->first()->e_price1y,
-                    'bad_discount_price' => '0.00',
+                    'bad_discount' => '00',
                     'bad_coupon' => 0,
                     'bad_status' => '0',
                     'created_at' => Carbon::now(),
@@ -80,7 +80,7 @@ class BasketController extends Controller
         $BasketsDatasU = BasketsData::where('bad_id', $bad_Id)->update([
             'bad_for' => $for,
             'bad_price' => $ExamPrice,
-            'bad_discount_price' => '0.00',
+            'bad_discount' => '00',
             'updated_at' => Carbon::now(),
         ]);
         return redirect()->back()->with('success3s', 'Exam updated successfully.');
@@ -122,7 +122,7 @@ class BasketController extends Controller
                             {
                                 $DiscountPrice = $FullPrice - $DiscountValue;
                             }
-                        $BasketsDatasU = BasketsData::where('bad_id', $bad_Id)->update(['bad_discount_price' => $DiscountPrice,'updated_at' => Carbon::now(),]); 
+                        $BasketsDatasU = BasketsData::where('bad_id', $bad_Id)->update(['bad_discount' => $DiscountPrice,'updated_at' => Carbon::now(),]); 
                         $NewCouponUsage = $Coupon->first()->coup_usage + 1;
                         DB::table('coupon')->where('coup_id', $Coupon->first()->coup_id)->update(['coup_usage' => $NewCouponUsage]);
                         $MessageArr .= '<span style="color: green;">Coupon applied successfully to the <strong>' . $Exams->first()->e_name . '</strong>.</span><br>';
