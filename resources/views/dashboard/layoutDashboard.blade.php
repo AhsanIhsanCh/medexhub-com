@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Sign in to your MedExHub account.">
   <title>Sign In | MedExHub</title>
+  <link rel="icon" href="../theme_files/images/favicon.png" type="image/png">
   <!-- Bootstrap CSS -->
   <!-- <link rel="stylesheet" href="../theme_files/css/bootstrap.min.css"/> -->
   <link rel="stylesheet" href="../packages/bootstrap538/css/bootstrap.min.css"/>
