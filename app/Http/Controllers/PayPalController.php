@@ -158,7 +158,6 @@ class PayPalController extends Controller
                         'paid_at' => now(),
                     ]);
                     $NetTotal ="0";
-                    $NetDiscount ="0";
                     $InvoiceTotal = "0";
                     $InvoiceDiscount = "0";
                     $PayOrderID = $locked->paypal_order_id;
@@ -182,8 +181,8 @@ class PayPalController extends Controller
                             $InvoiceDiscount = $InvoiceDiscount + $BasketsData->bad_discount;
                             $AmountPaid = $BasketsData->bad_price - $BasketsData->bad_discount;
                             $NetTotal = $NetTotal + $BasketsData->bad_price;
-                            $NetDiscount = $NetDiscount + $TotalDiscount;
-                            $InvoiceData = InvoiceData::insertGetId([
+                            
+                            $LastInvoiceDataID = InvoiceData::insertGetId([
                                 'ind_in_id' => $LastInvoiceid,
                                 'ind_e_id' => $BasketsData->bad_e_id,
                                 'ind_for' => $BasketsData->bad_for,
@@ -195,7 +194,6 @@ class PayPalController extends Controller
                                 'created_at' => Carbon::now(),
                                 'updated_at' => Carbon::now(),
                             ]);
-                            $LastInvoiceDataid = $InvoiceData->ind_id;
                             $dataExists = Subscribes::where('su_e_id', $BasketsData->bad_e_id)->where('su_u_id', auth()->id())->first();
                             if ($dataExists)
                                 {
@@ -215,7 +213,7 @@ class PayPalController extends Controller
                                             if($ForMonths == 12) $ExpDate = date("Y-m-d H:i:s", strtotime('+12 months', strtotime($dataExists->su_expdate)));
                                         }
                                      $dataExists->update(['su_for' => $ForMonths,'su_in_ids' => $InvoiseIds,'su_expdate' => $ExpDate,'updated_at' => Carbon::now(),]);
-                                     InvoiceData::where('ind_id', $LastInvoiceDataid)->update(['ind_buy_type' => 2]);
+                                     InvoiceData::where('ind_id', $LastInvoiceDataID)->update(['ind_buy_type' => 2]);
                                 }
                             else
                                 {
