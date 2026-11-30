@@ -159,6 +159,7 @@ class PayPalController extends Controller
                         'status' => 'completed',
                         'paid_at' => now(),
                     ]);
+                    $NetDiscount ="0";
                     $PayOrderID = $locked->paypal_order_id;
                     $PayCaptureID = $locked->paypal_capture_id;
                     $PayAmountMinor = $locked->pay_amount_minor;
@@ -177,6 +178,7 @@ class PayPalController extends Controller
                     foreach ($BasketsDatas as $BasketsData)
                         {
                             $TotalDiscount = $BasketsData->bad_price - $BasketsData->bad_discount_price;
+                            $NetDiscount = $NetDiscount + $TotalDiscount;
                             InvoiceData::insert([
                                 'ind_in_id' => $LastInvoiceid,
                                 'ind_e_id' => $BasketsData->bad_e_id,
@@ -229,7 +231,8 @@ class PayPalController extends Controller
                                 }
                             BasketsData::where('bad_id', $BasketsData->bad_id)->update(['bad_status' => 1, 'updated_at' => Carbon::now()]);
                         }
-                     Baskets::where('ba_id', $PayBasketID)->update(['ba_status' => 1, 'updated_at' => Carbon::now()]);
+                    Invoice::where('in_id', $LastInvoiceid)->update(['in_discount' => $NetDiscount, 'updated_at' => Carbon::now()]);
+                    Baskets::where('ba_id', $PayBasketID)->update(['ba_status' => 1, 'updated_at' => Carbon::now()]);
                     // Grant purchased exam/course access here.
                     // This must be idempotent.
                 }

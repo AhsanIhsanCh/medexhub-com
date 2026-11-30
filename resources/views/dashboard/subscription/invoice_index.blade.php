@@ -12,13 +12,13 @@ use Carbon\Carbon;
         else
         $ExamCount = $subscribes->count();
         //Count Invoices
-        $Invoices = DB::table('invoice')->where('in_u_id', $userId)->get();
+        $Invoices = DB::table('invoices')->where('in_u_id', $userId)->get();
         if($Invoices->count() == 0)
         $InvoiceCount = "0";
         else
         $InvoiceCount = $Invoices->count();
         //Count Total Spend 
-        $InvoiceToatl = DB::table('invoice')->select(DB::raw('SUM(in_pay) as total_amount'))->where('in_u_id', $userId)->get();
+        $InvoiceToatl = DB::table('invoices')->select(DB::raw('SUM(in_amount_minor) as total_amount'))->where('in_u_id', $userId)->get();
         $TotalSpend = $InvoiceToatl->first()->total_amount ?? 0;         
     ?>
     <section class="content-panel">
@@ -86,10 +86,10 @@ use Carbon\Carbon;
                                     $InvoiceID = $Invoice->in_id;
                                     $InvoiceYear = date('Y'); 
                                     $InvoiceNo = "MED-".$InvoiceYear."-".str_pad($Invoice->in_id, 6, "0", STR_PAD_LEFT);
-                                    $InvoiceDate = Carbon::parse($Invoice->in_date)->format('F j, Y');
-                                    $InvoiceAmount = $Invoice->in_total;
+                                    $InvoiceDate = Carbon::parse($Invoice->created_at)->format('F j, Y');
+                                    $InvoiceAmount = $Invoice->in_amount_minor;
                                     $InvoiceDiscount = $Invoice->in_discount;
-                                    $InvoiceTotal = $Invoice->in_pay;
+                                    $InvoiceTotal = $Invoice->in_amount_minor - $Invoice->in_discount;
                                 @endphp
                                 <tr>
                                     <td style="text-align: center;">{{ $loop->iteration }}</td>

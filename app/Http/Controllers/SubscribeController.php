@@ -15,14 +15,14 @@ class SubscribeController extends Controller
     }
     function invoiceindex(){
         $userId = auth()->id();
-        $Invoices = DB::table('invoice')->where('in_u_id', $userId)->orderBy('in_date', 'desc')->get();
+        $Invoices = DB::table('invoices')->where('in_u_id', $userId)->orderBy('created_at', 'desc')->get();
         return view('dashboard/subscription/invoice_index',['u_id' => $userId, 'Invoices' => $Invoices]);
     }
     public function ajaxinvoice($in_id)
         {
             $u_id = auth()->id();
             $in_id = $in_id;
-            $Invoices = DB::table('invoice')->where('in_id', $in_id)->get();
+            $Invoices = DB::table('invoices')->where('in_id', $in_id)->get();
             $Users = DB::table('users')->where('id', $u_id)->get();
             $UsersProfiles = DB::table('users_profiles')->where('up_u_id', $u_id)->get();
             $InvoicesDatas = DB::table('invoice_data')->where('ind_in_id', $in_id)->get();
