@@ -159,6 +159,7 @@ class PayPalController extends Controller
                         'status' => 'completed',
                         'paid_at' => now(),
                     ]);
+                    $NetTotal ="0";
                     $NetDiscount ="0";
                     $PayOrderID = $locked->paypal_order_id;
                     $PayCaptureID = $locked->paypal_capture_id;
@@ -177,15 +178,16 @@ class PayPalController extends Controller
                     $BasketsDatas = BasketsData::where([['bad_ba_id', $PayBasketID], ['bad_status', '0']])->get();
                     foreach ($BasketsDatas as $BasketsData)
                         {
-                            $TotalDiscount = $BasketsData->bad_price - $BasketsData->bad_discount_price;
+                            $TotalDiscount = $BasketsData->bad_price - $BasketsData->bad_discount;
+                            $NetTotal = $NetTotal + $BasketsData->bad_price;
                             $NetDiscount = $NetDiscount + $TotalDiscount;
                             InvoiceData::insert([
                                 'ind_in_id' => $LastInvoiceid,
                                 'ind_e_id' => $BasketsData->bad_e_id,
                                 'ind_for' => $BasketsData->bad_for,
-                                'ind_total' => $BasketsData->bad_price,
-                                'ind_discount' => $TotalDiscount,
+                                'ind_total_amount' => $BasketsData->bad_price,
                                 'ind_amount_minor' => $PayAmountMinor,
+                                'ind_discount' => $TotalDiscount,
                                 'ind_coupon' => $BasketsData->bad_coupon,
                                 'created_at' => Carbon::now(),
                                 'updated_at' => Carbon::now(),
@@ -231,7 +233,7 @@ class PayPalController extends Controller
                                 }
                             BasketsData::where('bad_id', $BasketsData->bad_id)->update(['bad_status' => 1, 'updated_at' => Carbon::now()]);
                         }
-                    Invoice::where('in_id', $LastInvoiceid)->update(['in_discount' => $NetDiscount, 'updated_at' => Carbon::now()]);
+                    Invoice::where('in_id', $LastInvoiceid)->update(['in_discount' => $NetDiscount, 'in_total_amount' => $NetTotal, 'updated_at' => Carbon::now()]);
                     Baskets::where('ba_id', $PayBasketID)->update(['ba_status' => 1, 'updated_at' => Carbon::now()]);
                     // Grant purchased exam/course access here.
                     // This must be idempotent.
