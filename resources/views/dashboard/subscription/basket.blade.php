@@ -105,14 +105,11 @@ $PassUserEmail = $User->first()->email;
                                 {{ $errors->first('paypal') }}
                             </div>
                         @endif
-                        <?php
-                        $YouPayAmount = $BasketTotal / 100;
-                        ?>
                         <form action="{{ route('paypal.pay') }}" method="POST">
                             @csrf
                             <input type="hidden" name="InvoiceId" value="2"> 
                             <input type="hidden" name="basketId" value="{{$BasketID}}"> 
-                            <input type="hidden" name="AmountPayable" value="{{$YouPayAmount}}"> 
+                            <input type="hidden" name="AmountPayable" value="{{$BasketTotal}}"> 
                             <button type="submit" class="btn btn-success checkout-button"> Checkout</button>
                         </form>
                         <img src='../theme_files/images/payment_logo.png' width='525'/>
