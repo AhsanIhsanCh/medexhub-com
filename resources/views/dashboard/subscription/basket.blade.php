@@ -60,9 +60,9 @@ $PassUserEmail = $User->first()->email;
                                     <td class='text-center' style='width: 130px;'>
                                         @php
                                             $Exams2 = DB::table('exams')->select('e_price3m','e_price6m','e_price1y')->where('e_id', $BasketsData->bad_e_id)->get();
-                                            if($BasketsData->bad_for == 3) $ExamPrice = $Exams2->first()->e_price3m;
-                                            if($BasketsData->bad_for == 6) $ExamPrice = $Exams2->first()->e_price6m;
-                                            if($BasketsData->bad_for == 12) $ExamPrice = $Exams2->first()->e_price1y;
+                                            if($BasketsData->bad_for == 3) $ExamPrice = $Exams2->first()->e_price3m / 100;
+                                            if($BasketsData->bad_for == 6) $ExamPrice = $Exams2->first()->e_price6m / 100;
+                                            if($BasketsData->bad_for == 12) $ExamPrice = $Exams2->first()->e_price1y / 100;
                                             if($BasketsData->bad_discount == '00')
                                                 {
                                                     $ExamTotal = $ExamTotal + $ExamPrice;
