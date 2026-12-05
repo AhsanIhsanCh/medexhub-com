@@ -69,16 +69,16 @@ class WorkboardController extends Controller
         $QuestionQT = $data['Question_QT'];
         $QuestionNo = $data['Question_No'];
         $Alphabet = chr(64 + $data['option']);
-        $QuestionMCQ = DB::table('questions_mcq')->select('*')->where('mcq_id', $QuestionID)->get();
+        $QuestionMCQ = DB::table('q_mcq_questions')->select('*')->where('mcq_id', $QuestionID)->get();
         $MCQ_ID = $QuestionMCQ->first()->mcq_id ?? 'No Option Found';
         $CorrectAnswer = $QuestionMCQ->first()->mcq_a ?? 'No Option Found';
         //Graph Update
         $GraphCol = "mcq_g_".$data['option'];
-        $QuestionGraph = DB::table('questions_mcq')->select($GraphCol)->where('mcq_id', $QuestionID)->get();
+        $QuestionGraph = DB::table('q_mcq_questions')->select($GraphCol)->where('mcq_id', $QuestionID)->get();
         $CurrentGraphValue = $QuestionGraph->first()->$GraphCol ?? 0;
         $UpdatedGraphValue = $CurrentGraphValue + 1;
         //Update Graph MYSQL Query
-        DB::table('questions_mcq')->where('mcq_id', $QuestionID)->update([$GraphCol => $UpdatedGraphValue]);
+        DB::table('q_mcq_questions')->where('mcq_id', $QuestionID)->update([$GraphCol => $UpdatedGraphValue]);
         //User Answer Check
         if($Alphabet == $CorrectAnswer) { $UserAnswer = 1; } else { $UserAnswer = 0;}
         $AnsBlock = $Alphabet."'".$UserAnswer.".0'0.0'0.0'0.0'0.0'0.0'0.0'0.0'0.0'0";
@@ -152,17 +152,17 @@ class WorkboardController extends Controller
                         $Question = explode(':', $Option);
                         //Check Answer is Correct or Not
                         $UserAns = chr(64 + $Question[1]);
-                        $QuestionEMQ = DB::table('questions_emq')->select('*')->where('emq_id', $QuestionID)->get();
+                        $QuestionEMQ = DB::table('q_emq_questions')->select('*')->where('emq_id', $QuestionID)->get();
                         $EMQAndCol = "emq_a_".$Question[0];
                         $CorrectAnswer = $QuestionEMQ->first()->$EMQAndCol ?? 'No Option Found';
                         if($UserAns == $CorrectAnswer) { $AnsBlockPart = ".".$UserAns."'1"; } else { $AnsBlockPart = ".".$UserAns."'0"; }
                         //Add Graph Update Here
-                        $EMQGraph = DB::table('questions_emq_graph')->select('*')->where('emqg_emq_id', $QuestionID)->where('emqg_inner_q_id', $Question[0])->get();
+                        $EMQGraph = DB::table('q_emq_graph_questions')->select('*')->where('emqg_emq_id', $QuestionID)->where('emqg_inner_q_id', $Question[0])->get();
                         $EMQGraphCol = "emqg_ans_".$Question[1];
                         $CurrentGraphValue = $EMQGraph->first()->$EMQGraphCol ?? 0;
                         $UpdatedGraphValue = $CurrentGraphValue + 1;
                         //Update Graph MYSQL Query
-                        DB::table('questions_emq_graph')->where('emqg_emq_id', $QuestionID)->where('emqg_inner_q_id', $Question[0])->update([$EMQGraphCol => $UpdatedGraphValue]);
+                        DB::table('q_emq_graph_questions')->where('emqg_emq_id', $QuestionID)->where('emqg_inner_q_id', $Question[0])->update([$EMQGraphCol => $UpdatedGraphValue]);
                     }
                 $AnsBlockParts .= $AnsBlockPart;
             }    
@@ -294,16 +294,16 @@ class WorkboardController extends Controller
         $QuestionQT = $data['Question_QT'];
         $QuestionNo = $data['Question_No'];
         $Alphabet = chr(64 + $data['option']);
-        $QuestionMCQ = DB::table('questions_mcq')->select('*')->where('mcq_id', $QuestionID)->get();
+        $QuestionMCQ = DB::table('q_mcq_questions')->select('*')->where('mcq_id', $QuestionID)->get();
         $MCQ_ID = $QuestionMCQ->first()->mcq_id ?? 'No Option Found';
         $CorrectAnswer = $QuestionMCQ->first()->mcq_a ?? 'No Option Found';
         //Graph Update
         $GraphCol = "mcq_g_".$data['option'];
-        $QuestionGraph = DB::table('questions_mcq')->select($GraphCol)->where('mcq_id', $QuestionID)->get();
+        $QuestionGraph = DB::table('q_mcq_questions')->select($GraphCol)->where('mcq_id', $QuestionID)->get();
         $CurrentGraphValue = $QuestionGraph->first()->$GraphCol ?? 0;
         $UpdatedGraphValue = $CurrentGraphValue + 1;
         //Update Graph MYSQL Query
-        DB::table('questions_mcq')->where('mcq_id', $QuestionID)->update([$GraphCol => $UpdatedGraphValue]);
+        DB::table('q_mcq_questions')->where('mcq_id', $QuestionID)->update([$GraphCol => $UpdatedGraphValue]);
         //User Answer Check
         if($Alphabet == $CorrectAnswer) { $UserAnswer = 1; } else { $UserAnswer = 0;}
         $AnsBlock = $Alphabet."'".$UserAnswer.".0'0.0'0.0'0.0'0.0'0.0'0.0'0.0'0.0'0";
@@ -429,17 +429,17 @@ class WorkboardController extends Controller
                         $Question = explode(':', $Option);
                         //Check Answer is Correct or Not
                         $UserAns = chr(64 + $Question[1]);
-                        $QuestionEMQ = DB::table('questions_emq')->select('*')->where('emq_id', $QuestionID)->get();
+                        $QuestionEMQ = DB::table('q_emq_questions')->select('*')->where('emq_id', $QuestionID)->get();
                         $EMQAndCol = "emq_a_".$Question[0];
                         $CorrectAnswer = $QuestionEMQ->first()->$EMQAndCol ?? 'No Option Found';
                         if($UserAns == $CorrectAnswer) { $AnsBlockPart = ".".$UserAns."'1"; } else { $AnsBlockPart = ".".$UserAns."'0"; }
                         //Add Graph Update Here
-                        $EMQGraph = DB::table('questions_emq_graph')->select('*')->where('emqg_emq_id', $QuestionID)->where('emqg_inner_q_id', $Question[0])->get();
+                        $EMQGraph = DB::table('q_emq_graph_questions')->select('*')->where('emqg_emq_id', $QuestionID)->where('emqg_inner_q_id', $Question[0])->get();
                         $EMQGraphCol = "emqg_ans_".$Question[1];
                         $CurrentGraphValue = $EMQGraph->first()->$EMQGraphCol ?? 0;
                         $UpdatedGraphValue = $CurrentGraphValue + 1;
                         //Update Graph MYSQL Query
-                        DB::table('questions_emq_graph')->where('emqg_emq_id', $QuestionID)->where('emqg_inner_q_id', $Question[0])->update([$EMQGraphCol => $UpdatedGraphValue]);
+                        DB::table('q_emq_graph_questions')->where('emqg_emq_id', $QuestionID)->where('emqg_inner_q_id', $Question[0])->update([$EMQGraphCol => $UpdatedGraphValue]);
                     }
                 $AnsBlockParts .= $AnsBlockPart;
             }    

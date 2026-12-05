@@ -2,22 +2,12 @@
 use App\Models\User;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\LoginController;
-
 use App\Http\Controllers\PayPalController;
-
-
 use App\Http\Controllers\AdminAccountController;
 use App\Http\Controllers\AdminAddOnController;
 use App\Http\Controllers\AdminArchivesController;
 use App\Http\Controllers\AdminConversationController;
-
-
-use App\Http\Controllers\AdminExamController;
-
 use App\Http\Controllers\AdminMaintenanceController;
-
-use App\Http\Controllers\AdminQuestionController;
-
 use App\Http\Controllers\AdminUserController;
 
 
@@ -34,12 +24,11 @@ use App\Http\Controllers\CommonController;
 use App\Http\Controllers\GoogleMailController;
 use App\Http\Controllers\ForgotPasswordController;
 
+
 use App\Http\Controllers\MoveDataController;
 
 use App\Http\Middleware\ValidUser;
 use Illuminate\Support\Facades\Route;
-
-
 Route::get('/', function () {return view('landing');});
 Route::get('login', function () { return view('login/login');})->name('login');
 Route::get('register', function () { return view('login/register');})->name('register');
@@ -65,8 +54,6 @@ Route::get('/reset-password/{token}', function ($token) { return view('login.res
 Route::post('/reset-password', [ForgotPasswordController::class, 'resetPassword'])->name('password.update');
 Route::get('/google/auth', [GoogleMailController::class, 'redirect']);
 Route::get('/google/callback', [GoogleMailController::class, 'callback'])->middleware(['auth'])->name('google.callback');
-// Route::get('/test-gmail', [GoogleMailController::class, 'sendTest']);
-//Route::get('testmail', [LoginController::class, 'testMailRequest']);
 Route::get('logout', [LoginController::class, 'logout'])->name('logout');
 //Page Links
 Route::get('exams', function () { return view('frontend/pages/exams');})->name('exams');
@@ -76,7 +63,6 @@ Route::get('terms', function () { return view('frontend/pages/terms');})->name('
 Route::get('disclaimer', function () { return view('frontend/pages/disclaimer');})->name('disclaimer');
 Route::get('privacy', function () { return view('frontend/pages/privacy');})->name('privacy');
 Route::get('contact', function () { return view('frontend/pages/contact');})->name('contact');
-
 Route::post('/contact', [FormController::class, 'store'])->name('contact.store');
 Route::post('/sendcontactmessage', [CommonController::class, 'SendContactMessage'])->name('sendcontactmessage');
 //Dashboard Route
@@ -107,10 +93,13 @@ Route::get('basket', [BasketController::class, 'userbasketdata'])->middleware(['
 Route::get('basketremoveitem/{bad_id}', [BasketController::class, 'basketremoveitem'])->middleware(['auth']);
 Route::get('basketupdateitem', [BasketController::class, 'basketupdateitem'])->name('basketupdateitem')->middleware(['auth']);
 Route::post('basketaddcoupon', [BasketController::class, 'basketaddcoupon'])->name('basketaddcoupon')->middleware(['auth']);
-
-Route::post('basketdummypay', [BasketController::class, 'basketdummypay'])->name('basketdummypay')->middleware(['auth']);
-
 Route::get('subscriptions', [SubscribeController::class, 'subscriptions'])->middleware(['auth']);
+Route::middleware('auth')->group(function () {
+    Route::get('/paypal/checkout', [PayPalController::class, 'checkout'])->name('paypal.checkout');
+    Route::post('/paypal/pay', [PayPalController::class, 'pay'])->name('paypal.pay');
+    Route::get('/paypal/success', [PayPalController::class, 'success'])->name('paypal.success');
+    Route::get('/paypal/cancel', [PayPalController::class, 'cancel'])->name('paypal.cancel');
+    });
 Route::get('invoice', [SubscribeController::class, 'invoiceindex'])->middleware(['auth']);
 Route::get('/ajaxinvoice/{in_id}', [SubscribeController::class, 'ajaxinvoice'])->name('ajaxinvoice')->middleware(['auth']);
 Route::get('examhistory', [SessionController::class, 'examhistorydata'])->middleware(['auth']);
@@ -129,35 +118,6 @@ Route::post('/UpdateSettings', [ProfileController::class, 'UpdateSettings'])->na
 
 
 
-Route::middleware('auth')->group(function () {
-
-    Route::get('/paypal/checkout',
-        [PayPalController::class, 'checkout']
-    )->name('paypal.checkout');
-
-    Route::post('/paypal/pay',
-        [PayPalController::class, 'pay']
-    )->name('paypal.pay');
-
-    Route::get('/paypal/success',
-        [PayPalController::class, 'success']
-    )->name('paypal.success');
-
-    Route::get('/paypal/cancel',
-        [PayPalController::class, 'cancel']
-    )->name('paypal.cancel');
-
-});
-
-
-
-// //Admin Route
-// // Route::middleware(['auth'])->group(function () { Route::get('/admin', function () { return view('admin/pages/login');})->name('admin');});
-// // Route::get('/admin', function () { return view('admin/pages/login');});
-// Route::post('adminLoginRequest', [LoginController::class, 'adminLoginRequest'])->name('adminLoginRequest');
-
-
-
 
 
 
@@ -166,46 +126,51 @@ Route::get('admin', [LoginController::class, 'adminpage'])->name('admin')->middl
 Route::get('admin-payment/{year}', [AdminAccountController::class, 'adminaccountpayment'])->name('admin-payment')->middleware(['auth']);
 Route::get('admin-return-payment', [AdminAccountController::class, 'adminaccountreturnpayment'])->name('admin-return-payment')->middleware(['auth']);
 Route::get('admin-miscellaneous-payment', [AdminAccountController::class, 'adminaccountmiscellaneouspayment'])->name('admin-miscellaneous-payment')->middleware(['auth']);
-
-
-
-
-
 //Admin User Routes
 Route::get('admin-users', [AdminUserController::class, 'adminusers'])->name('admin-users')->middleware(['auth']);
 Route::get('admin-usertype/{ut_id}', [AdminUserController::class, 'adminusertype'])->name('admin-usertype')->middleware(['auth']);
 //Admin Conversation Routes
 Route::get('admin-conversation/{limitShow}', [AdminConversationController::class, 'adminconversation'])->name('admin-conversation')->middleware(['auth']);
+
+
+//Admin Archives Routes
 //Admin Exams Routes
 Route::get('admin-exams', [AdminArchivesController::class, 'adminexams'])->name('admin-exams')->middleware(['auth']);
 Route::get('admin-innerexams/{e_id}', [AdminArchivesController::class, 'admininnerexams'])->middleware(['auth']);
+
+//Admin Question Routes
 Route::get('admin-question/{linkData}', [AdminArchivesController::class, 'adminquestion'])->name('admin-question')->middleware(['auth']);
 Route::post('admin-innerquestion', [AdminArchivesController::class, 'admininnerquestion'])->name('admin-innerquestion')->middleware(['auth']);
 Route::get('admin-innerquestionlink/{linkData}', [AdminArchivesController::class, 'admininnerquestionlink'])->name('admin-innerquestionlink')->middleware(['auth']);
 
 
 
+Route::get('/ajaxadminviewquestion/{q_id}', [AdminArchivesController::class, 'ajaxadminviewquestion'])->name('ajaxadminviewquestion')->middleware(['auth']);
 
-//Admin Add On Routes
+
+
+
+
+//Admin Add On
 Route::get('admin-coupons', [AdminAddOnController::class, 'admincoupons'])->name('admin-coupons')->middleware(['auth']);
 Route::get('admin-examyear', [AdminAddOnController::class, 'adminexamyear'])->name('admin-examyear')->middleware(['auth']);
-
-
-
-
-//Admin Maintenance Routes
+//Admin Maintenance
 Route::get('admin-maintenance-session/{limitShow}', [AdminMaintenanceController::class, 'maintenancesession'])->name('admin-maintenance-session')->middleware(['auth']);
 Route::get('admin-maintenance-login/{limitShow}', [AdminMaintenanceController::class, 'maintenancelogin'])->name('admin-maintenance-login')->middleware(['auth']);
 
 
 
+//File Complete
+//Data Move
+Route::get('movedata', [MoveDataController::class, 'movedata'])->name('movedata')->middleware(['auth']);
 
+
+//Routes not Used
 
 
 
 //Admin Question Routes
 Route::get('adminQuestions', [AdminQuestionController::class, 'show'])->name('adminQuestions')->middleware(['auth']);
-
 //Admin Exams Routes
 Route::get('adminExams', [AdminExamController::class, 'show'])->name('adminExams')->middleware(['auth']);
 Route::get('adminExamInner/{e_id}', [AdminExamController::class, 'showInner'])->name('adminExamInner')->middleware(['auth']);
@@ -218,7 +183,7 @@ Route::post('adminEditU2Exam', [AdminExamController::class, 'adminEditU2Exam'])-
 Route::get('adminQuestion/{q_qt_id}', [AdminQuestionController::class, 'showQuestion'])->name('adminMCQ')->middleware(['auth']);
 Route::post('adminQuestionSelectExam/{e_id}', [AdminQuestionController::class, 'selectQuestionExam'])->name('adminQuestionSelectExam')->middleware(['auth']);    
 Route::get('adminQuestionSelectExamLink/{linkData}', [AdminQuestionController::class, 'selectQuestionExamLink'])->name('adminQuestionSelectExamLink')->middleware(['auth']);
-Route::post('adminQuestionSelectExam/{e_id}', [AdminQuestionController::class, 'selectQuestionExam'])->name('adminQuestionSelectExam')->middleware(['auth']);    
+
 Route::get('adminEditQuestion/{linkData1}', [AdminQuestionController::class, 'adminEditQuestion'])->name('adminEditQuestion')->middleware(['auth']);
 Route::get('adminAddQuestion/{linkData}', [AdminQuestionController::class, 'adminAddQuestion'])->name('adminAddQuestion')->middleware(['auth']);
 Route::post('adminEditUMCQOption', [AdminQuestionController::class, 'adminEditUMCQOption'])->name('adminEditUMCQOption')->middleware(['auth']);
@@ -227,10 +192,6 @@ Route::post('adminEditUEMQOption', [AdminQuestionController::class, 'adminEditUE
 Route::post('adminEditUEMQ', [AdminQuestionController::class, 'adminEditUEMQ'])->name('adminEditUEMQ')->middleware(['auth']);
 Route::post('adminEditUFCOption', [AdminQuestionController::class, 'adminEditUFCOption'])->name('adminEditUFCOption')->middleware(['auth']);
 Route::post('adminEditUFC', [AdminQuestionController::class, 'adminEditUFC'])->name('adminEditUFC')->middleware(['auth']);
-
-
-
-Route::get('movedata', [MoveDataController::class, 'movedata'])->name('movedata')->middleware(['auth']);
 
 
 

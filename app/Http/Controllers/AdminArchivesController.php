@@ -3,6 +3,10 @@
 namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\subscribe;
+use App\Models\Questions;
+use App\Models\QuestionsMCQ;
+use App\Models\QuestionsEMQ;
+use App\Models\QuestionsEMQGraph;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -13,12 +17,12 @@ class AdminArchivesController extends Controller
     public function adminexams()
     {   
         $Exams = DB::table('exams')->where('e_level', '1')->get();
-        return view('admin/source/archives/exams',['Exams' => $Exams,'e_id' => '0','displaytype' => '1']);
+        return view('admin/source/archives/exams/exams',['Exams' => $Exams,'e_id' => '0','displaytype' => '1']);
     }
      public function admininnerexams($e_id)
     {
         $Exams = DB::table('exams')->where('e_level', $e_id)->get();
-        return view('admin/source/archives/exams',['Exams' => $Exams,'e_id' => $e_id,'displaytype' => '2']);
+        return view('admin/source/archives/exams/exams',['Exams' => $Exams,'e_id' => $e_id,'displaytype' => '2']);
     }
     public function adminquestion($linkData)
     {
@@ -27,7 +31,7 @@ class AdminArchivesController extends Controller
         $limitShow = $linkDataArray[1];
         $e_id = "1";
         $Questions = DB::table('questions')->where('q_qt_id', $qt_id)->limit($limitShow)->orderBy('q_id', 'desc')->get();
-        return view('admin/source/archives/question',['Questions' => $Questions,'qt_id' => $qt_id,'e_id' => $e_id,'limitShow' => $limitShow]);
+        return view('admin/source/archives/question/question',['Questions' => $Questions,'qt_id' => $qt_id,'e_id' => $e_id,'limitShow' => $limitShow]);
     }
     public function admininnerquestion(Request $request)
     {
@@ -72,8 +76,13 @@ class AdminArchivesController extends Controller
             }
         }
         $SelectedExam_Array = explode(',', $SelectedExam);
-        $Questions = DB::table('questions')->where('q_qt_id', $qt_id)->whereIn('q_e_inner_level', $SelectedExam_Array )->limit($limitShow)->orderBy('q_id', 'desc')->get();
-        return view('admin/source/archives/question',['Questions' => $Questions,'qt_id' => $qt_id,'e_id' => $e_id,'limitShow' => $limitShow]);
+        //$Questions = Questions::where('q_qt_id', $qt_id)->where('q_admin', 1)->whereIn('q_e_inner_level', $SelectedExam_Array )->limit($limitShow)->orderBy('q_id', 'desc')->orderBy('q_admin', 'desc')->get();
+        $Questions = Questions::where('q_qt_id', $qt_id)->whereIn('q_e_inner_level', $SelectedExam_Array )->limit($limitShow)->orderBy('q_status', 'desc')->get();
+
+
+
+
+        return view('admin/source/archives/question/question',['Questions' => $Questions,'qt_id' => $qt_id,'e_id' => $e_id,'limitShow' => $limitShow]);
     }
     public function admininnerquestionlink($linkData)
     {
@@ -119,8 +128,21 @@ class AdminArchivesController extends Controller
             }
         }
         $SelectedExam_Array = explode(',', $SelectedExam);
-        $Questions = DB::table('questions')->where('q_qt_id', $qt_id)->whereIn('q_e_inner_level', $SelectedExam_Array )->limit($limitShow)->orderBy('q_id', 'desc')->get();
-        return view('admin/source/archives/question',['Questions' => $Questions,'qt_id' => $qt_id,'e_id' => $e_id,'limitShow' => $limitShow]);
+        //$Questions = DB::table('questions')->where('q_qt_id', $qt_id)->whereIn('q_e_inner_level', $SelectedExam_Array )->limit($limitShow)->orderBy('q_id', 'desc')->get();
+        //$Questions = Questions::where('q_qt_id', $qt_id)->where('q_admin', 1)->whereIn('q_e_inner_level', $SelectedExam_Array )->limit($limitShow)->orderBy('q_id', 'desc')->orderBy('q_admin', 'desc')->get();
+        $Questions = Questions::where('q_qt_id', $qt_id)->whereIn('q_e_inner_level', $SelectedExam_Array )->limit($limitShow)->orderBy('q_status', 'desc')->get();
+        return view('admin/source/archives/question/question',['Questions' => $Questions,'qt_id' => $qt_id,'e_id' => $e_id,'limitShow' => $limitShow]);
+    }
+
+
+
+
+
+    public function ajaxadminviewquestion($q_id)
+    {
+        
+        //$Conversations = DB::table('conversation')->where('co_q_id', $q_id)->where('co_inner_q', $q_inner_id)->orderBy('updated_at', 'desc')->get();
+        return view('admin/source/archives/question/questionview',['q_id' => $q_id]);
     }
 
 }

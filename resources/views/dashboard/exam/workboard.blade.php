@@ -186,7 +186,7 @@ use Carbon\Carbon;
                     <form  action="{{ route('submitmcq', ['testid' => $testid]) }}" method="post">
                     @csrf
                     @php
-                        $QuestionMCQ = DB::table('questions_mcq')->select('*')->where('mcq_id', $QuestionID)->get();
+                        $QuestionMCQ = DB::table('q_mcq_questions')->select('*')->where('mcq_id', $QuestionID)->get();
                             $QuestionText = $QuestionMCQ->first()->mcq_question ?? 'No Question Found';
                             $Option1 = $QuestionMCQ->first()->mcq_op_1 ?? 'No Option Found';
                             $Option2 = $QuestionMCQ->first()->mcq_op_2 ?? 'No Option Found';
@@ -247,7 +247,7 @@ use Carbon\Carbon;
                     <form  action="{{ route('submitemq', ['testid' => $testid]) }}" method="post">
                     @csrf 
                     @php
-                        $QuestionEMQ = DB::table('questions_emq')->select('*')->where('emq_id', $QuestionID)->get();
+                        $QuestionEMQ = DB::table('q_emq_questions')->select('*')->where('emq_id', $QuestionID)->get();
                         $QuestionTheme = $QuestionEMQ->first()->emq_theme ?? 'No Question Found';
                         $QuestionReference = $QuestionEMQ->first()->emq_reference ?? 'No Question Found';
                         $QuestionLeadIn = $QuestionEMQ->first()->emq_lead_in ?? 'No Question Found';
@@ -405,7 +405,7 @@ use Carbon\Carbon;
                                                 {
                                                     $QNDB = DB::table('questions')->select('q_question_id')->where('q_id', $QN[0])->get();
                                                     $QNID = $QNDB->first()->q_question_id ?? 'No Question Found';
-                                                    $QNEMQ = DB::table('questions_emq')->select('emq_q_count')->where('emq_id', $QNID)->get();
+                                                    $QNEMQ = DB::table('q_emq_questions')->select('emq_q_count')->where('emq_id', $QNID)->get();
                                                     $EMQQNCount = $QNEMQ->first()->emq_q_count ?? 0;
                                                     for($r = 1; $r <= $EMQQNCount; $r++)
                                                         {
@@ -463,7 +463,7 @@ use Carbon\Carbon;
                     {
                         $QNDB = DB::table('questions')->select('q_question_id')->where('q_id', $QN[0])->get();
                         $QNID = $QNDB->first()->q_question_id ?? 'No Question Found';
-                        $QNEMQ = DB::table('questions_emq')->select('emq_q_count')->where('emq_id', $QNID)->get();
+                        $QNEMQ = DB::table('q_emq_questions')->select('emq_q_count')->where('emq_id', $QNID)->get();
                         $EMQQNCount = $QNEMQ->first()->emq_q_count ?? 0;
                         for($r = 1; $r <= $EMQQNCount; $r++)
                             {

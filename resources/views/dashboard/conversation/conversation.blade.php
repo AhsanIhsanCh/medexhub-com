@@ -80,8 +80,9 @@ h1{margin: 0;
                     $userId = auth()->id();
                     $MessageData = $Conversation->co_message ?? 'No Question Found';
                     $UserCoID = $Conversation->co_u_id ?? 'No User Found';
-                    $CoUser = DB::table('users')->select('id','u_fname','u_lname','u_name_safety')->where('id', $UserCoID)->get();
-                    if($CoUser->first()->u_name_safety == 1)
+                    $CoUser = DB::table('users')->select('id','u_fname','u_lname')->where('id', $UserCoID)->get();
+                    $CoUserProfiles = DB::table('users_profiles')->select('up_name_safety')->where('up_u_id', $UserCoID)->get();
+                    if($CoUserProfiles->first()->up_name_safety == 1)
                         {
                             if($CoUser->first()->id == $userId)
                                 {

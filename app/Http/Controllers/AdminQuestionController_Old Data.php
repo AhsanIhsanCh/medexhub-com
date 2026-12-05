@@ -126,7 +126,7 @@ class AdminQuestionController extends Controller
                 $QuestionId = DB::getPdo()->lastInsertId();
                 if($qt_id == 1)
                     {
-                        DB::table('questions_mcq')->insert([
+                        DB::table('q_mcq_questions')->insert([
                         'mcq_e_id' => $exam_id,
                         'mcq_e_inner_level' => $InnerLevel,
                         'mcq_status' => '3',
@@ -135,7 +135,7 @@ class AdminQuestionController extends Controller
                     }
                 if($qt_id == 2)
                     {
-                        DB::table('questions_emq')->insert([
+                        DB::table('q_emq_questions')->insert([
                         'emq_e_id' => $exam_id,
                         'emq_e_inner_level' => $InnerLevel,
                         'emq_status' => '3',
@@ -164,7 +164,7 @@ class AdminQuestionController extends Controller
         $Data1 = explode(',', $linkData1);
         $q_id = $Data1[0];
         $qt_id = $Data1[1];
-        return view('admin/source/question/questionedit',['q_id' => $q_id,'qt_id' => $qt_id]);
+        return view('admin/source/archives/questionedit',['q_id' => $q_id,'qt_id' => $qt_id]);
     }
     public function adminEditUMCQOption(Request $request)
     {
@@ -172,12 +172,12 @@ class AdminQuestionController extends Controller
         $qt_id = $request->input('qt_id');
         $MCQOptions = $request->input('MCQOptions');
         $MCQExamYear = $request->input('MCQExamYear');
-        DB::table('questions_mcq')->where('mcq_id', $q_id)->update(['mcq_op_count' => $MCQOptions,'mcq_ey_id' => $MCQExamYear]);
+        DB::table('q_mcq_questions')->where('mcq_id', $q_id)->update(['mcq_op_count' => $MCQOptions,'mcq_ey_id' => $MCQExamYear]);
         $CheckQuestion3 = DB::table('questions')->select('q_status')->where('q_question_id', $q_id)->where('q_qt_id', $qt_id)->get();
         if($CheckQuestion3->first()->q_status == 3)
             {
                 DB::table('questions')->where('q_question_id', $q_id)->where('q_qt_id', $qt_id)->update(['q_status' => 0]);
-                DB::table('questions_mcq')->where('mcq_id', $q_id)->update(['mcq_status' => 0]);
+                DB::table('q_mcq_questions')->where('mcq_id', $q_id)->update(['mcq_status' => 0]);
             }
         return view('admin/source/question/questionedit',['q_id' => $q_id,'qt_id' => $qt_id]);
     }
@@ -189,18 +189,18 @@ class AdminQuestionController extends Controller
          for($i = 1; $i <= $OptionCount; $i++)
             {
                 $TextOption = $request->input("TextOption$i");
-                DB::table('questions_mcq')->where('mcq_id', $q_id)->update(["mcq_op_$i" => $TextOption]);
+                DB::table('q_mcq_questions')->where('mcq_id', $q_id)->update(["mcq_op_$i" => $TextOption]);
             }
         $MCQOuestion = $request->input('TextQuestion');
         $MCQCorrectAns = $request->input('TextCorrectAns');
         $MCQDescription = $request->input('TextDescription');
         $MCQLink = $request->input('TextLink');
-        DB::table('questions_mcq')->where('mcq_id', $q_id)->update(["mcq_question" => $MCQOuestion,"mcq_a" => $MCQCorrectAns,"mcq_d" => $MCQDescription,"mcq_link" => $MCQLink ]);
+        DB::table('q_mcq_questions')->where('mcq_id', $q_id)->update(["mcq_question" => $MCQOuestion,"mcq_a" => $MCQCorrectAns,"mcq_d" => $MCQDescription,"mcq_link" => $MCQLink ]);
         $CheckQuestion3 = DB::table('questions')->select('q_status')->where('q_question_id', $q_id)->where('q_qt_id', $qt_id)->get();
         if($CheckQuestion3->first()->q_status == 3)
             {
                 DB::table('questions')->where('q_question_id', $q_id)->where('q_qt_id', $qt_id)->update(['q_status' => 0]);
-                DB::table('questions_mcq')->where('mcq_id', $q_id)->update(['mcq_status' => 0]);
+                DB::table('q_mcq_questions')->where('mcq_id', $q_id)->update(['mcq_status' => 0]);
             }
         return view('admin/source/question/questionedit',['q_id' => $q_id,'qt_id' => $qt_id]);
     }
@@ -212,22 +212,22 @@ class AdminQuestionController extends Controller
         $EMQQuestion = $request->input('EMQQuestion');
         for($i = 1; $i <= $EMQQuestion; $i++)
             {
-                $Checkemqgharh = DB::table('questions_emq_graph')->select('emqg_id')->where('emqg_emq_id', $q_id)->where('emqg_inner_q_id', $i)->get();
+                $Checkemqgharh = DB::table('q_emq_graph_questions')->select('emqg_id')->where('emqg_emq_id', $q_id)->where('emqg_inner_q_id', $i)->get();
                 if ($Checkemqgharh->isEmpty())
                     {
-                            DB::table('questions_emq_graph')->insert([
+                            DB::table('q_emq_graph_questions')->insert([
                             'emqg_emq_id' => $q_id,
                             'emqg_inner_q_id' => $i,
                             ]);
                     }
             }
         $EMQExamYear = $request->input('EMQExamYear');
-        DB::table('questions_emq')->where('emq_id', $q_id)->update(['emq_op_count' => $EMQOptions,'emq_q_count' => $EMQQuestion,'emq_ey_id' => $EMQExamYear]);
+        DB::table('q_emq_questions')->where('emq_id', $q_id)->update(['emq_op_count' => $EMQOptions,'emq_q_count' => $EMQQuestion,'emq_ey_id' => $EMQExamYear]);
         $CheckQuestion3 = DB::table('questions')->select('q_status')->where('q_question_id', $q_id)->where('q_qt_id', $qt_id)->get();
         if($CheckQuestion3->first()->q_status == 3)
             {
                 DB::table('questions')->where('q_question_id', $q_id)->where('q_qt_id', $qt_id)->update(['q_status' => 0]);
-                DB::table('questions_emq')->where('emq_id', $q_id)->update(['emq_status' => 0]);
+                DB::table('q_emq_questions')->where('emq_id', $q_id)->update(['emq_status' => 0]);
             }
         return view('admin/source/question/questionedit',['q_id' => $q_id,'qt_id' => $qt_id]);
     }
@@ -239,12 +239,12 @@ class AdminQuestionController extends Controller
         $EMQReference = $request->input('TextReference');
         $EMQLeadIn = $request->input('TextLeadIn');
         $EMQLink = $request->input('TextLink');
-        DB::table('questions_emq')->where('emq_id', $q_id)->update(["emq_theme" => $EMQTheme,"emq_reference" => $EMQReference,"emq_lead_in" => $EMQLeadIn,"emq_link" => $EMQLink ]);
+        DB::table('q_emq_questions')->where('emq_id', $q_id)->update(["emq_theme" => $EMQTheme,"emq_reference" => $EMQReference,"emq_lead_in" => $EMQLeadIn,"emq_link" => $EMQLink ]);
         $OptionCount = $request->input('OptionCount');
          for($i = 1; $i <= $OptionCount; $i++)
             {
                 $TextOption = $request->input("TextOption$i");
-                DB::table('questions_emq')->where('emq_id', $q_id)->update(["emq_op_$i" => $TextOption]);
+                DB::table('q_emq_questions')->where('emq_id', $q_id)->update(["emq_op_$i" => $TextOption]);
             }
         $QuestionCount = $request->input('QuestionCount');
          for($j = 1; $j <= $QuestionCount; $j++)
@@ -252,13 +252,13 @@ class AdminQuestionController extends Controller
                 $TextQuestion = $request->input("TextQuestion$j");
                 $TextCorrectAns = $request->input("TextCorrectAns$j");
                 $TextExplanation = $request->input("TextExplanation$j");
-                DB::table('questions_emq')->where('emq_id', $q_id)->update(["emq_q_$j" => $TextQuestion,"emq_a_$j" => $TextCorrectAns,"emq_d_$j" => $TextExplanation]);
+                DB::table('q_emq_questions')->where('emq_id', $q_id)->update(["emq_q_$j" => $TextQuestion,"emq_a_$j" => $TextCorrectAns,"emq_d_$j" => $TextExplanation]);
             }
         $CheckQuestion3 = DB::table('questions')->select('q_status')->where('q_question_id', $q_id)->where('q_qt_id', $qt_id)->get();
         if($CheckQuestion3->first()->q_status == 3)
             {
                 DB::table('questions')->where('q_question_id', $q_id)->where('q_qt_id', $qt_id)->update(['q_status' => 0]);
-                DB::table('questions_emq')->where('emq_id', $q_id)->update(['emq_status' => 0]);
+                DB::table('q_emq_questions')->where('emq_id', $q_id)->update(['emq_status' => 0]);
             }
         return view('admin/source/question/questionedit',['q_id' => $q_id,'qt_id' => $qt_id]);
     }

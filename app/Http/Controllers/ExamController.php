@@ -136,7 +136,7 @@ public function purchasedexam()
                                     $QueEMQs = DB::table('questions')->select('q_question_id')->where('q_id', $QuestionDetails[0])->get();
                                     foreach ($QueEMQs as $loop => $QueEMQ)
                                         {
-                                            $EMQ_Qs = DB::table('questions_emq')->select('emq_q_count')->where('emq_id', $QueEMQ->q_question_id)->get();
+                                            $EMQ_Qs = DB::table('q_emq_questions')->select('emq_q_count')->where('emq_id', $QueEMQ->q_question_id)->get();
                                                 foreach ($EMQ_Qs as $loop => $EMQ_Q)
                                                     {
                                                         $EMQ_Count += $EMQ_Q->emq_q_count;
@@ -209,7 +209,7 @@ public function purchasedexam()
                                 $QueEMQs = DB::table('questions')->select('q_question_id')->where('q_id', $QuestionDetails[0])->get();
                                     foreach ($QueEMQs as $loop => $QueEMQ)
                                         {
-                                            $EMQ_Qs = DB::table('questions_emq')->select('emq_q_count')->where('emq_id', $QueEMQ->q_question_id)->get();
+                                            $EMQ_Qs = DB::table('q_emq_questions')->select('emq_q_count')->where('emq_id', $QueEMQ->q_question_id)->get();
                                                 foreach ($EMQ_Qs as $loop => $EMQ_Q)
                                                     {
                                                         $EMQ_Count += $EMQ_Q->emq_q_count;

@@ -105,20 +105,44 @@ $QuestionType = DB::table('question_type')->where('qt_id', $qt_id )->get();
                                     <tr>
                                         <th style="width: 50px;text-align: center;">Sr #</th>
                                         <th>Question</th>
+                                        <th>Status</th>
                                         <th style="width: 150px;text-align: center;">Action</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     @foreach ($Questions as $Question)
                                         <?php
-                                        $QuestionMCQ = DB::table('questions_mcq')->where('mcq_id', $Question->q_question_id)->get();
+                                        $QuestionID = $Question->q_question_id;
+                                        $QuestionMCQ = DB::table('q_mcq_questions')->where('mcq_id', $Question->q_question_id)->get();
                                         ?>
                                         <tr>
                                             <td style='text-align: center;'>{{$loop->iteration}}</td>
-                                            <td style='max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;'><a href="#">{!! $QuestionMCQ->first()->mcq_question ?? 'Question not found' !!}</a></td>
+                                            <td style='max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;'><span class=" align-items-center p-1 pe-1 rounded-1 text-white bg-success fs-11">{{ $QuestionID }}</span>&nbsp;&nbsp;&nbsp;{!! $QuestionMCQ->first()->mcq_question ?? 'Question not found' !!}</td>
+                                            <td style='text-align: center;'>
+                                                @if($Question->q_status == '1')
+                                                    <span class="badge bg-success">Active</span>
+                                                @else
+                                                    <span class="badge bg-danger">Inactive</span>
+                                                @endif
+                                                @if($Question->q_admin == '1')
+                                                    <span class="badge bg-success">Checked</span>
+                                                @else
+                                                    <span class="badge bg-danger">Not Checked</span>
+                                                @endif
+                                                
+                                           </td>
                                             <td style='text-align:center;'>
-                                                <a href='/adminEditExam/{{ $loop->iteration }}'><i class="fas fa-comment-alt-edit"></i></a>
-                                                <button type="button" class="btn btn-link" data-bs-toggle="modal" data-bs-target="#viewModal{{ $loop->iteration }}"><i class="fas fa-eye"></i></button>
+                                                <a href='/admin-edit-question/{{ $loop->iteration }}'><i class="fas fa-comment-alt-edit"></i></a>
+                                                <a href='/admin-view-question/{{ $loop->iteration }}'><i class="fas fa-eye"></i></a>
+
+
+                                                    <button type="button" class="open-viewquestion btn btn-primary btn-sm"
+                                                    data-url="{{ route('ajaxadminviewquestion', ['q_id' => $QuestionID]) }}" ><i class="fas fa-eye"></i></button>
+
+
+
+
+
                                             </td>
                                         </tr>
                                     @endforeach
@@ -135,4 +159,35 @@ $QuestionType = DB::table('question_type')->where('qt_id', $qt_id )->get();
         <p>Designed & Developed By <a href="https://www.it-ocean.net" target="_blank" class="link-primary">It-Ocean.Net</a></p>
     </div>
 </div>
+<script>
+    function closedatadiv() {
+    const dataDiv = document.getElementById('datadiv');
+    dataDiv.style.display = 'none';
+    dataDiv.innerHTML = '';
+    }
+    document.addEventListener('click', function (event) {
+        const button = event.target.closest('.open-viewquestion');
+            if (!button) {
+                return;
+                }
+        const dataDiv = document.getElementById('datadiv');
+        const urlPath = button.dataset.url;
+        dataDiv.style.display = 'block';
+        dataDiv.innerHTML = 'Loading...';
+        const xhttp = new XMLHttpRequest();
+        xhttp.onload = function () {
+            if (this.status >= 200 && this.status < 300) {
+                dataDiv.innerHTML = this.responseText;
+                } else {
+                dataDiv.innerHTML = 'Unable to load conversation.';
+                }
+        };
+        xhttp.onerror = function () {
+            dataDiv.innerHTML = 'Network error.';
+            };
+        xhttp.open('GET', urlPath, true);
+        xhttp.send();
+    });
+</script>
+<div id="datadiv"></div>
 @endsection
