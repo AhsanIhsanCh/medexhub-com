@@ -138,7 +138,7 @@ use Carbon\Carbon;
                 @if (!empty($ExamTypeId))
                   @foreach(explode(';', $ExamTypeId) as $QTypeId)
                     @php
-                      $QT = DB::table('question_type')->select('qt_name')->where('qt_id', $QTypeId)->get();
+                      $QT = DB::table('q_type_questions')->select('qt_name')->where('qt_id', $QTypeId)->get();
                       $QTName = $QT->first()->qt_name ?? 'No Category Found';    
                     @endphp
                     @if($loop->first)

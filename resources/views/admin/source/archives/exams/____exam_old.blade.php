@@ -86,7 +86,7 @@ $DefaltExamid = "1";
                                     $TypeString = "";
                                     for($i = 0; $i < $TypesCount; $i++)
                                         {
-                                            $QTs = DB::table('question_type')->select('qt_name')->where('qt_id', $Types[$i])->get();
+                                            $QTs = DB::table('q_type_questions')->select('qt_name')->where('qt_id', $Types[$i])->get();
                                             if($i != 0 ) $TypeString .= ' , ';
                                             $TypeString .= $QTs->first()->qt_name ?? 'No Record Found';
                                             

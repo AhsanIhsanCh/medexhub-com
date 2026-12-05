@@ -1,7 +1,7 @@
 @extends('admin.adminlayout')
 @section('mcq')
 <?php
-$QuestionType = DB::table('question_type')->where('qt_id', $qt_id )->get();
+$QuestionType = DB::table('q_type_questions')->where('qt_id', $qt_id )->get();
 ?>
 <div class="page-wrapper">
     <div class="content container-fluid">
