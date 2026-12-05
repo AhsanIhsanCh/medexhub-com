@@ -12,12 +12,12 @@ use Carbon\Carbon;
     else
     $ExamCount = $subscribes->count();
     //Count conversation
-    $Conversation2s = DB::table('conversation')->where('co_u_id', $userId)->where('co_message_type', '1')->get();
+    $Conversation2s = DB::table('conversations')->where('co_u_id', $userId)->where('co_message_type', '1')->get();
     $ConversationCount = $Conversation2s->count();
     //Count conversation Reply
     foreach($Conversation2s as $Conversation2)
         {
-            $ConversationsReply = DB::table('conversation')->where('co_q_id', $Conversation2->co_q_id)->where('co_inner_q', $Conversation2->co_inner_q)->where('co_u_id', '!=', $userId)->get();
+            $ConversationsReply = DB::table('conversations')->where('co_q_id', $Conversation2->co_q_id)->where('co_inner_q', $Conversation2->co_inner_q)->where('co_u_id', '!=', $userId)->get();
             $ConversationReplyCount = $ConversationsReply->count();
 
         }     
@@ -84,7 +84,7 @@ use Carbon\Carbon;
                                     $QuestionInner =  "Question No : ".$Conversation->co_inner_q;
                                 }
                             $Co_Q_ID = $Conversation->co_q_id;
-                            $ConversationsInner = DB::table('conversation')->where('co_q_id', $Conversation->co_q_id)->where('co_inner_q', $Conversation->co_inner_q)->orderBy('updated_at', 'desc')->get();
+                            $ConversationsInner = DB::table('conversations')->where('co_q_id', $Conversation->co_q_id)->where('co_inner_q', $Conversation->co_inner_q)->orderBy('updated_at', 'desc')->get();
                             $Co_ID = $ConversationsInner->first()->co_id;
                             $Q_ID = $ConversationsInner->first()->co_q_id;
                             $Q_Inner_ID = $ConversationsInner->first()->co_inner_q;

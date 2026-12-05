@@ -141,7 +141,7 @@ class AdminArchivesController extends Controller
     public function ajaxadminviewquestion($q_id)
     {
         
-        //$Conversations = DB::table('conversation')->where('co_q_id', $q_id)->where('co_inner_q', $q_inner_id)->orderBy('updated_at', 'desc')->get();
+        //$Conversations = DB::table('conversations')->where('co_q_id', $q_id)->where('co_inner_q', $q_inner_id)->orderBy('updated_at', 'desc')->get();
         return view('admin/source/archives/question/questionview',['q_id' => $q_id]);
     }
 

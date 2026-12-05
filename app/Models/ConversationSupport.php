@@ -6,7 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class ConversationSupport extends Model
 {
+    protected $table = 'conversation_supports';
+    protected $primaryKey = 'cos_id';
     protected $fillable = [
+        'cos_id',
         'cos_name',
         'cos_email',
         'cos_category',
@@ -17,9 +20,4 @@ class ConversationSupport extends Model
         'updated_at',
     ];
 }
-
-
-
-
-
 

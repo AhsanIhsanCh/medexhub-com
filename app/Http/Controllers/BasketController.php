@@ -90,7 +90,7 @@ class BasketController extends Controller
     {
         $userId = auth()->id();
         $Coupon = $request->input('TextDiscount');
-        $Coupon = DB::table('coupon')->select('*')->where('coup_coupon', $Coupon)->get();
+        $Coupon = DB::table('coupons')->select('*')->where('coup_coupon', $Coupon)->get();
         //Check if coupon is Avalable
         if ($Coupon->isEmpty()) 
             {
@@ -124,7 +124,7 @@ class BasketController extends Controller
                             }
                         $BasketsDatasU = BasketsData::where('bad_id', $bad_Id)->update(['bad_discount' => $DiscountAmount,'bad_coup_id' => $Coupon->first()->coup_id,'updated_at' => Carbon::now(),]); 
                         $NewCouponUsage = $Coupon->first()->coup_usage + 1;
-                        DB::table('coupon')->where('coup_id', $Coupon->first()->coup_id)->update(['coup_usage' => $NewCouponUsage]);
+                        DB::table('coupons')->where('coup_id', $Coupon->first()->coup_id)->update(['coup_usage' => $NewCouponUsage]);
                         $MessageArr .= '<span style="color: green;">Coupon applied successfully to the <strong>' . $Exams->first()->e_name . '</strong>.</span><br>';
                     }
                 else

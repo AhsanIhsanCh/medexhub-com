@@ -12,12 +12,12 @@ class AdminAddOnController extends Controller
 {
     public function admincoupons()
     {
-        $Coupons = DB::table('coupon')->orderBy('created_at', 'desc')->get();
+        $Coupons = DB::table('coupons')->orderBy('created_at', 'desc')->get();
         return view('admin/source/addon/coupons',['Coupons' => $Coupons]);
     }
     public function adminexamyear()
     {
-         $ExamYears = DB::table('examyear')->orderBy('ey_name', 'asc')->get();
+         $ExamYears = DB::table('exam_years')->orderBy('ey_name', 'asc')->get();
         return view('admin/source/addon/exam-year',['ExamYears' => $ExamYears]);
     }
 }

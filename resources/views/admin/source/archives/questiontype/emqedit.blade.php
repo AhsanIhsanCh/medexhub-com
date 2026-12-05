@@ -49,7 +49,7 @@
                         <select class="form-select" aria-label="Default select example"  name="EMQExamYear" onchange="this.form.submit()" >
                             <option value="0">Select Exam</option>
                             @php
-                                $ExamYears = DB::table('examyear')->select('*')->where('ey_status', '1')->get();
+                                $ExamYears = DB::table('exam_years')->select('*')->where('ey_status', '1')->get();
                             @endphp
                             @foreach ($ExamYears as $Examyear)
                                 @php
