@@ -81,15 +81,15 @@ public function purchasedexam()
             $selectedNoOfQue = $request->input('NoOfQue');
             $SelectedCat_Array = explode(',', $SelectedCat);
             //Get the questions which are already in the test_reviewed table for the user and course
-            $TQs_Exist = DB::table('tests_reviewed')->where('tr_u_id', auth()->id())->where('tr_e_id', $e_id)->get();
+            $TQs_Exist = DB::table('tests_reviews')->where('tr_u_id', auth()->id())->where('tr_e_id', $e_id)->get();
             if (count($TQs_Exist) === 0) {
-                    DB::table('tests_reviewed')->insert([
+                    DB::table('tests_reviews')->insert([
                     'tr_u_id' => auth()->id(),
                     'tr_e_id' => $e_id,
                     ]);
                 }
             //Get Reviewed Questions
-            $TQs = DB::table('tests_reviewed')->select('tr_questions')->where('tr_u_id', auth()->id())->where('tr_e_id', $e_id)->get();
+            $TQs = DB::table('tests_reviews')->select('tr_questions')->where('tr_u_id', auth()->id())->where('tr_e_id', $e_id)->get();
             $RviewedArray = [];
             foreach ($TQs as $TQ) {
                 $RviewedArray = array_merge($RviewedArray, explode(',', $TQ->tr_questions));
@@ -103,7 +103,7 @@ public function purchasedexam()
                 {
                     $Questions = DB::table('questions')->select('q_id','q_e_inner_level','q_qt_id')->whereIn('q_e_inner_level', $SelectedCat_Array )->whereIn('q_qt_id', $selectedQueType )->whereNotIn('q_id', $RviewedArray)->where('q_status', '1')->inRandomOrder()->limit($selectedNoOfQue)->get();
                 }                
-            //Selected Questions Create string to insert in the tests table and also to update in the tests_reviewed table
+            //Selected Questions Create string to insert in the tests table and also to update in the tests_reviews table
             //Structure of the string is q_id:q_qt_id:Status Quetion Answered or Not(Value 0,1)'(0.0.0.0.0.0.0.0.0.0 Ansawerd Status ):Answere (Value 0 for Wrong answered 1 Correct answered) 
             $Selected_Questions = "";
             foreach ($Questions as $loop => $Question)
@@ -249,10 +249,10 @@ public function purchasedexam()
                 {
                     $MergedArray = array_merge($RviewedArray, explode(',', $Selected_Questions));
                 }
-            //Sort the Merged Array and remove duplicates and convert it to a string to update in the tests_reviewed table
+            //Sort the Merged Array and remove duplicates and convert it to a string to update in the tests_reviews table
             $sortedArray = collect($MergedArray)->sort()->unique()->values()->all();
-            //Update the tests_reviewed table with the new reviewed questions
-            DB::table('tests_reviewed')->where('tr_u_id', auth()->id())->where('tr_e_id', $e_id)->update(['tr_questions' => implode(',', $sortedArray),]);
+            //Update the tests_reviews table with the new reviewed questions
+            DB::table('tests_reviews')->where('tr_u_id', auth()->id())->where('tr_e_id', $e_id)->update(['tr_questions' => implode(',', $sortedArray),]);
             return view('dashboard/exam/viewexam',['testid' => $testid, 'e_id' => $e_id]);
     }
     public function subsection($e_id)

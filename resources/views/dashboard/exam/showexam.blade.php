@@ -16,7 +16,7 @@ use Carbon\Carbon;
         else
         $ExamCount = $subscribes->count();
         //Get the reviewed questions for the selected exam
-        $Reviwed = DB::table('tests_reviewed')->select('tr_questions')->where('tr_u_id', $userId)->where('tr_e_id', $e_id)->get();
+        $Reviwed = DB::table('tests_reviews')->select('tr_questions')->where('tr_u_id', $userId)->where('tr_e_id', $e_id)->get();
         $RawData_Questions = $Reviwed->first()->tr_questions ?? 0;
         $ReviewedQuestions = explode(',', $RawData_Questions);
         $ReviewedQuestionsCount = count($ReviewedQuestions);

@@ -6,16 +6,17 @@ use Illuminate\Database\Eloquent\Model;
 
 class QuestionsType extends Model
 {
-    protected $table = 'invoices';
-    protected $primaryKey = 'in_id';
+    protected $table = 'q_type_questions';
+    protected $primaryKey = 'qt_id';
     protected $fillable = [
-        'in_id',
-        'in_u_id',
-        'in_paypal_order_id',
-        'in_paypal_capture_id',
-        'in_amount_minor',
-        'in_remarks',
+        'qt_id',
+        'qt_name',
+        'qt_page',
+        'qt_status',
+        'qt_show_status',
+        'qt_detail',
         'created_at',
         'updated_at',
+        
     ];
 }
