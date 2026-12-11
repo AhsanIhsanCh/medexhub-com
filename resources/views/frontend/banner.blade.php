@@ -2,7 +2,7 @@
   <section class="hero" id="home">
     <div class="container hero-grid">
       <div>
-        <span class="eyebrow"><span class="eyebrow-dot"></span>Medical exam preparation, made clearer</span>
+        <span class="eyebrow"><span class="eyebrow-dot"></span>AAMedical exam preparation, made clearer</span>
         <h1>Study smarter for your next <span class="accent-word">medical exam.</span></h1>
         <p class="hero-copy">Clinically oriented question banks, detailed explanations, flexible study modes and performance insights for ACEM, RACGP and AMC candidates.</p>
         <div class="hero-actions">
